@@ -1,0 +1,42 @@
+.hero-container {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 480px !important;
+  overflow: hidden !important;
+}
+
+.hero-slider-track {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  will-change: transform !important;
+}
+
+.hero-slide-item {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 480px !important;
+}
+
+.hero-content-layer {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 66.666667% !important;
+  max-width: 66.666667% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.hero-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  text-align: left !important;
+  padding: 60px 0 !important;
+  width: 100% !important;
+}

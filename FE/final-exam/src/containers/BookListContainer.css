@@ -1,0 +1,18 @@
+.book-list-section {
+  width: 100%;
+  padding: 40px 0;
+  background-color: #e9ecef;
+}
+
+.book-list-wrapper {
+  width: 66.666667%;
+  max-width: 66.666667%;
+  margin: 0 auto;
+  padding: 0;
+
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+

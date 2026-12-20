@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Pagination Component Styles
+   ========================================================================== */
+.pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.btn-page-nav {
+  background-color: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-page-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-page-nav:not(:disabled):hover {
+  background-color: #f3f4f6;
+}
+
+.page-numbers-group {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-page-number {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d0d0d0;
+  background-color: #ffffff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-page-number:hover {
+  background-color: #f3f4f6;
+}
+
+.btn-page-number.active {
+  background-color: #8c4a1b;
+  color: #ffffff;
+  border-color: #8c4a1b;
+}
+
+.empty-search-box {
+  text-align: center;
+  padding: 40px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.status-error {
+  color: #dc2626;
+}

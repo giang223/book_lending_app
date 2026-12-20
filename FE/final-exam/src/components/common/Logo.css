@@ -1,0 +1,19 @@
+.header-logo {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  align-self: stretch !important; /* Kéo dãn khung chứa logo bằng đúng chiều cao div cha */
+  cursor: pointer;
+}
+
+.header-logo img,
+.header-logo .logo-img {
+  height: 85px !important; /* Đã tăng kích thước to vượt trội */
+  max-height: 100% !important; /* Phủ tối đa chiều cao header */
+  width: auto !important;
+  object-fit: contain !important;
+  
+  /* Mẹo CSS lọc sạch vết ca-rô xám/trắng dính trên ảnh */
+  mix-blend-mode: multiply !important;
+  filter: contrast(140%) brightness(108%) !important;
+}

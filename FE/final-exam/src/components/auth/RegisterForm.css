@@ -1,0 +1,78 @@
+.register-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.register-card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.custom-input {
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+    padding: 0 1rem;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+    background-color: #ffffff;
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+.error-msg {
+    color: #dc2626 !important;
+    font-size: 0.825rem;
+    font-weight: 600;
+    display: block;
+    margin-top: 0.35rem;
+}
+
+.btn-register-submit {
+    height: 48px;
+    border-radius: 10px;
+    background-color: #d97706;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.btn-register-submit:hover:not(:disabled) {
+    background-color: #b45309;
+}
+
+.btn-register-submit:disabled {
+    background-color: #fcd34d;
+    cursor: not-allowed;
+    color: #92400e;
+}
+
+.register-divider {
+    border-bottom: 1px solid #e2e8f0;
+    margin: 1.25rem 0;
+}
+
+.login-redirect-link {
+    color: #703818;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.login-redirect-link:hover {
+    text-decoration: underline;
+    color: #542910;
+}

@@ -1,0 +1,31 @@
+.modal-status-badge {
+  margin-left: 10px;
+}
+
+.modal-info-row {
+  margin-bottom: 15px;
+}
+
+.empty-history-alert {
+  margin-top: 20px;
+}
+
+.modal-dialog-centered {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: calc(100vh - 60px) !important;
+  margin: 30px auto !important;
+}
+
+.modal-status-badge {
+  margin-left: 10px;
+}
+
+.modal-info-row {
+  margin-bottom: 15px;
+}
+
+.empty-history-alert {
+  margin-top: 20px;
+}

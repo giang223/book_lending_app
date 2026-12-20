@@ -1,0 +1,196 @@
+/* Wrapper tổng & Nút quay lại */
+.book-detail-wrapper {
+    max-width: 1050px;
+}
+
+.btn-back-link {
+    color: #64748b !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.btn-back-link:hover {
+    color: #2563eb !important;
+}
+
+/* Thẻ chính màu trắng bo tròn */
+.book-detail-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+}
+
+/* Khung bìa sách */
+.book-cover-wrapper {
+    width: 100%;
+    max-width: 290px;
+    margin: 0 auto;
+}
+
+.book-cover-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    object-fit: cover;
+}
+
+/* Tiêu đề & Tác giả */
+.book-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.book-author {
+    font-size: 1rem;
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+.author-icon {
+    font-size: 1.1rem;
+}
+
+/* Grid 6 cột chia các thẻ thông tin nhỏ */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.col-span-2 {
+    grid-column: span 2;
+}
+
+.col-span-3 {
+    grid-column: span 3;
+}
+
+.info-card {
+    background-color: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+.info-icon {
+    font-size: 1.3rem;
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.status-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Khối mô tả nội dung */
+.book-description-box {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.description-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.description-text {
+    font-size: 0.92rem;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Nút đặt mượn sách xanh lá/xanh dương tràn ngang */
+.btn-borrow-main {
+    width: 100%;
+    background-color: #2563eb !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 14px 20px !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    transition: all 0.2s ease-in-out !important;
+}
+
+.btn-borrow-main:hover:not(:disabled) {
+    background-color: #1d4ed8 !important;
+    transform: translateY(-2px);
+}
+
+/* Trang thái Loading & Error */
+.book-detail-state-box {
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e2e8f0;
+    border-top: 3px solid #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive cho màn hình điện thoại */
+@media (max-width: 768px) {
+    .book-detail-card {
+        padding: 20px;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-span-2, .col-span-3 {
+        grid-column: span 1;
+    }
+}

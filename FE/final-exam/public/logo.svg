@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Cuốn sách xanh dương -->
+  <rect x="28" y="30" width="16" height="46" rx="3" fill="#1c355e" />
+  <rect x="28" y="66" width="16" height="3" fill="#d4af37" />
+  <rect x="32" y="38" width="8" height="3" fill="#d4af37" />
+
+  <!-- Cuốn sách xanh ngọc -->
+  <rect x="50" y="20" width="16" height="56" rx="3" fill="#2d7366" />
+  <rect x="50" y="66" width="16" height="3" fill="#d4af37" />
+  <rect x="54" y="30" width="8" height="3" fill="#d4af37" />
+
+  <!-- Cuốn sách nâu -->
+  <g transform="rotate(8 74 48)">
+    <rect x="72" y="32" width="16" height="44" rx="3" fill="#b06d29" />
+    <rect x="72" y="66" width="16" height="3" fill="#d4af37" />
+    <rect x="76" y="40" width="8" height="3" fill="#d4af37" />
+  </g>
+
+  <!-- Nụ cười & ruy-băng -->
+  <path d="M 18,54 A 42,42 0 0,0 95,54" fill="none" stroke="#1c355e" stroke-width="6" stroke-linecap="round" />
+  <path d="M 85,82 L 85,98 L 91,92 L 97,98 L 97,82 Z" fill="#1c355e" />
+</svg>

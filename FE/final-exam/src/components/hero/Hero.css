@@ -1,0 +1,143 @@
+/* Lớp ảnh nền mờ */
+.hero-bg-overlay {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  z-index: 1 !important;
+}
+
+/* Khối nội dung chữ */
+.hero-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Badge Tag */
+.hero-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #e5e7eb !important;
+  padding: 6px 16px !important;
+  border-radius: 20px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  margin-bottom: 20px !important;
+  text-transform: uppercase !important;
+}
+
+.badge-dot {
+  color: #d97706 !important;
+  margin-right: 6px !important;
+}
+
+/* Tiêu đề & Mô tả */
+.hero-title {
+  font-size: 46px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  margin-bottom: 16px !important;
+  text-align: left !important;
+  font-family: Georgia, serif, sans-serif !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+.hero-subtitle {
+  font-size: 16px !important;
+  color: #e5e7eb !important;
+  line-height: 1.6 !important;
+  max-width: 520px !important;
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  margin-bottom: 28px !important;
+  text-align: left !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Nút bấm */
+.hero-actions {
+  display: flex !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.btn-hero-primary {
+  background-color: #8c4a1b !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.btn-hero-primary:hover {
+  background-color: #703813 !important;
+}
+
+.btn-arrow {
+  font-size: 16px !important;
+}
+
+/* --- Khối nút điều hướng chuyển Slide (HeroControls) --- */
+.hero-controls {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  padding: 0 20px !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+}
+
+.btn-hero-control {
+  pointer-events: auto !important;
+  background: rgba(0, 0, 0, 0.35) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.btn-hero-control:hover {
+  background: #8c4a1b !important;
+  border-color: #8c4a1b !important;
+  transform: scale(1.08) !important;
+}

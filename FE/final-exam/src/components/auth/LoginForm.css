@@ -1,0 +1,86 @@
+.login-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.login-card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.custom-input {
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+    padding: 0 1rem;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+    background-color: #ffffff;
+    border-color: #703818;
+    box-shadow: 0 0 0 3px rgba(112, 56, 24, 0.15);
+}
+
+/* Nút Đăng nhập chính - Màu Nâu gỗ */
+.btn-login-submit {
+    height: 48px;
+    border-radius: 10px;
+    background-color: #703818;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.btn-login-submit:hover {
+    background-color: #542910;
+}
+
+/* Quên mật khẩu */
+.forgot-link {
+    color: #703818;
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+    color: #542910;
+}
+
+.login-divider {
+    border-bottom: 1px solid #e2e8f0;
+    margin: 1.25rem 0;
+}
+
+.btn-register-new {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 10px;
+    background-color: #d97706;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-register-new:hover {
+    background-color: #b45309;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+}

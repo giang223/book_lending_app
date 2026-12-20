@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Thư viện Số - Đăng nhập & Đăng ký</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family:
+                    "Inter",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    Roboto,
+                    sans-serif;
+            }
+
+            body {
+                background-color: #f0f2f5;
+                color: #1c1e21;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .container {
+                display: flex;
+                width: 100%;
+                max-width: 1000px;
+                min-height: 520px;
+                background-color: #ffffff;
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            }
+
+            /* --- CỘT TRÁI: GIỚI THIỆU THƯ VIỆN --- */
+            .left-col {
+                flex: 1.2;
+                padding: 40px;
+                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+                color: #ffffff;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .brand-logo {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 20px;
+                font-weight: 700;
+                color: #ffffff;
+            }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
+                background-color: #ea580c;
+                clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+                display: inline-block;
+            }
+
+            .hero-banner {
+                margin: 20px 0;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+                height: 200px;
+                background: url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80")
+                    center/cover no-repeat;
+                position: relative;
+            }
+
+            .hero-badge {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                background: rgba(15, 23, 42, 0.75);
+                backdrop-filter: blur(4px);
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 11px;
+                font-weight: 600;
+                color: #f97316;
+                letter-spacing: 0.5px;
+            }
+
+            .hero-heading {
+                font-size: 32px;
+                font-weight: 800;
+                line-height: 1.2;
+                color: #ffffff;
+            }
+
+            .hero-heading span {
+                color: #f97316;
+            }
+
+            .hero-desc {
+                font-size: 14px;
+                color: #94a3b8;
+                margin-top: 8px;
+                line-height: 1.5;
+            }
+
+            /* --- CỘT PHẢI: NÚT ĐĂNG NHẬP / ĐĂNG KÝ --- */
+            .right-col {
+                flex: 1;
+                background-color: #f8fafc;
+                padding: 40px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                border-left: 1px solid #e2e8f0;
+            }
+
+            .right-header h2 {
+                font-size: 22px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .right-header p {
+                font-size: 14px;
+                color: #64748b;
+                margin-top: 6px;
+            }
+
+            .action-container {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                margin: auto 0;
+            }
+
+            .btn-action {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                padding: 14px;
+                border-radius: 10px;
+                font-size: 15px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.2s ease;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            }
+
+            .btn-login {
+                background-color: #ea580c;
+                color: #ffffff;
+                border: 1px solid #ea580c;
+            }
+
+            .btn-login:hover {
+                background-color: #c2410c;
+                border-color: #c2410c;
+            }
+
+            .btn-register {
+                background-color: #ffffff;
+                color: #0f172a;
+                border: 1px solid #cbd5e1;
+            }
+
+            .btn-register:hover {
+                background-color: #f1f5f9;
+                border-color: #94a3b8;
+            }
+
+            .lib-footer {
+                text-align: center;
+                font-size: 12px;
+                color: #94a3b8;
+            }
+            .auth-container {
+                display: flex;
+                width: 100%;
+                max-width: 1000px;
+                height: 580px; /* Cố định chiều cao bằng nhau cho cả 2 trang */
+                background-color: #ffffff;
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="left-col">
+                <div class="brand-logo">
+                    <span class="brand-icon"></span>
+                    <span>Thư Viện Số</span>
+                </div>
+
+                <!-- BANNER BỎ BADGE CŨ, CHỈ GIỮ ẢNH VÀ HIỆU ỨNG BO GÓC -->
+                <div class="hero-banner">
+                    <!-- Có thể thêm badge mới ở đây nếu muốn: <span class="hero-badge">• THƯ VIỆN THÔNG MINH</span> -->
+                </div>
+
+                <div>
+                    <h1 class="hero-heading">
+                        Tra cứu & mượn sách <span>nhanh chóng.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Hệ thống quản lý mượn trả hiện đại. Đặt lịch giữ sách
+                        trực tuyến, theo dõi trạng thái phiếu mượn minh bạch và
+                        tiện lợi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: NÚT ĐIỀU HƯỚNG -->
+            <div class="right-col">
+                <div class="right-header">
+                    <h2>Chào mừng bạn</h2>
+                    <p>
+                        Vui lòng chọn đăng nhập hoặc đăng ký tài khoản để tiếp
+                        tục vào hệ thống.
+                    </p>
+                </div>
+
+                <div class="action-container">
+                    <a href="./login.html" class="btn-action btn-login"
+                        >Đăng nhập</a
+                    >
+                    <a href="./register.html" class="btn-action btn-register"
+                        >Tạo tài khoản mới</a
+                    >
+                </div>
+
+                <div class="lib-footer">
+                    © 2026 Hệ thống Quản lý Thư viện Số
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

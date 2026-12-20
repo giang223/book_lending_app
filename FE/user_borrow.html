@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lịch Sử Mượn Sách - Thư Viện</title>
+        <!-- Font Awesome Icons -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <!-- Google Fonts -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: "Plus Jakarta Sans", sans-serif;
+            }
+
+            body {
+                background-color: #f1f5f9;
+                color: #1e293b;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* Top Navbar */
+            .navbar {
+                background-color: #ffffff;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 12px 48px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .nav-left {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+            }
+
+            .brand-logo {
+                font-size: 20px;
+                font-weight: 800;
+                color: #b45309;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                text-decoration: none;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                list-style: none;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #475569;
+                font-size: 14px;
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+
+            .nav-links a:hover {
+                color: #b45309;
+            }
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .user-profile-wrapper {
+                position: relative;
+            }
+
+            .user-profile-menu {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                padding: 4px 8px;
+                border-radius: 8px;
+            }
+
+            .avatar-circle {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                background-color: #cbd5e1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #64748b;
+            }
+
+            .user-info {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .user-name {
+                font-weight: 700;
+                font-size: 13px;
+                color: #1e293b;
+            }
+
+            .user-email {
+                font-size: 11px;
+                color: #64748b;
+            }
+
+            .profile-dropdown {
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                width: 240px;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                display: none;
+                flex-direction: column;
+                padding: 8px 0;
+                z-index: 200;
+            }
+
+            .profile-dropdown.show {
+                display: flex;
+            }
+
+            .dropdown-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 16px;
+                font-size: 13px;
+                color: #334155;
+                text-decoration: none;
+                transition: background 0.2s;
+            }
+
+            .dropdown-item:hover {
+                background-color: #f8fafc;
+                color: #b45309;
+            }
+
+            .dropdown-item i {
+                width: 16px;
+                color: #64748b;
+            }
+
+            .dropdown-item.logout {
+                color: #dc2626;
+                border-top: 1px solid #f1f5f9;
+                margin-top: 4px;
+                padding-top: 12px;
+            }
+
+            /* Layout */
+            .profile-container {
+                max-width: 1200px;
+                margin: 40px auto;
+                padding: 0 24px;
+                display: grid;
+                grid-template-columns: 240px 1fr;
+                gap: 24px;
+                flex: 1;
+                width: 100%;
+            }
+
+            .sidebar {
+                background: #ffffff;
+                border-radius: 12px;
+                padding: 16px 0;
+                height: fit-content;
+                border: 1px solid #e2e8f0;
+            }
+
+            .sidebar-menu {
+                list-style: none;
+            }
+
+            .sidebar-menu li a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 20px;
+                font-size: 14px;
+                font-weight: 500;
+                color: #475569;
+                text-decoration: none;
+                transition: all 0.2s;
+            }
+
+            .sidebar-menu li.active a {
+                background-color: #e0f2fe;
+                color: #0284c7;
+                font-weight: 600;
+            }
+
+            .sidebar-menu li a:hover {
+                background-color: #f8fafc;
+                color: #0284c7;
+            }
+
+            .sidebar-menu li.logout a {
+                color: #dc2626;
+            }
+
+            .profile-card {
+                background: #ffffff;
+                border-radius: 12px;
+                padding: 32px;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            }
+
+            .card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            .card-title {
+                font-size: 18px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .filter-section {
+                display: flex;
+                gap: 15px;
+                align-items: center;
+                margin-bottom: 20px;
+                background: #f8fafc;
+                padding: 12px;
+                border-radius: 8px;
+            }
+
+            .filter-section select {
+                padding: 6px 12px;
+                border-radius: 6px;
+                border: 1px solid #cbd5e1;
+                font-size: 13px;
+                outline: none;
+            }
+
+            .borrow-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 24px;
+            }
+
+            .borrow-table th {
+                background-color: #f8fafc;
+                padding: 12px 16px;
+                font-size: 13px;
+                font-weight: 600;
+                color: #475569;
+                text-align: center;
+                border-bottom: 1px solid #cbd5e1;
+            }
+
+            .borrow-table td {
+                padding: 16px;
+                font-size: 13px;
+                border-bottom: 1px solid #e2e8f0;
+                text-align: center;
+                color: #1e293b;
+            }
+            .btn-detail {
+                background-color: #0284c7;
+                color: #ffffff;
+                border: none;
+                padding: 6px 14px;
+                border-radius: 6px;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: all 0.2s ease;
+            }
+
+            .btn-detail:hover {
+                background-color: #0369a1;
+                box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+            }
+
+            /* Style nút Hủy */
+            .btn-cancel {
+                background-color: #ef4444;
+                color: #ffffff;
+                border: none;
+                padding: 6px 14px;
+                border-radius: 6px;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: all 0.2s ease;
+            }
+
+            .btn-cancel:hover {
+                background-color: #dc2626;
+                box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
+            }
+
+            /* Pagination */
+            .table-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 13px;
+                color: #64748b;
+            }
+
+            .pagination {
+                display: flex;
+                list-style: none;
+                gap: 5px;
+            }
+
+            .pagination li a {
+                padding: 6px 12px;
+                border: 1px solid #cbd5e1;
+                color: #334155;
+                text-decoration: none;
+                border-radius: 4px;
+            }
+
+            .pagination li.active a {
+                background-color: #0284c7;
+                color: white;
+                border-color: #0284c7;
+            }
+
+            .pagination li.disabled a {
+                color: #cbd5e1;
+                pointer-events: none;
+            }
+
+            /* Modal CSS */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .modal-content {
+                background: white;
+                width: 90%;
+                max-width: 700px;
+                border-radius: 12px;
+                padding: 24px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+
+            .modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .modal-close {
+                font-size: 20px;
+                cursor: pointer;
+                border: none;
+                background: none;
+            }
+
+            /* Footer */
+            .footer {
+                background-color: #0b1329;
+                color: #94a3b8;
+                padding: 48px 80px;
+                margin-top: 60px;
+            }
+
+            .footer-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.5fr;
+                gap: 40px;
+            }
+
+            .footer-brand h3 {
+                color: white;
+                font-size: 18px;
+                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .footer-brand p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .footer-col h4 {
+                color: white;
+                font-size: 15px;
+                margin-bottom: 16px;
+            }
+
+            .footer-links {
+                list-style: none;
+            }
+
+            .footer-links li {
+                margin-bottom: 8px;
+            }
+
+            .footer-links a {
+                color: #94a3b8;
+                text-decoration: none;
+                font-size: 13px;
+            }
+
+            .footer-contact li {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .footer-contact i {
+                color: #ef4444;
+                margin-top: 3px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Header Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="user_book.html" class="brand-logo">
+                    <i class="fa-solid fa-shapes"></i> Mượn sách
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">Nội quy</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                    <li><a href="#">Hỗ trợ</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <!-- Profile Dropdown Menu -->
+                <div class="user-profile-wrapper">
+                    <div class="user-profile-menu" id="userMenuToggle">
+                        <div class="avatar-circle">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="navUserName"
+                                >Đang tải...</span
+                            >
+                            <span class="user-email" id="navUserEmail"
+                                >Đang tải...</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fa-regular fa-user"></i> Thông tin cá nhân
+                        </a>
+                        <a href="user_borrow.html" class="dropdown-item">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Lịch
+                            sử mượn sách
+                        </a>
+                        <a href="#" class="dropdown-item logout" id="btnLogout">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                            Đăng xuất
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Container -->
+        <div class="profile-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="profile.html"
+                            ><i class="fa-regular fa-user"></i> Thông tin cá
+                            nhân</a
+                        >
+                    </li>
+                    <li class="active">
+                        <a href="user_borrow.html"
+                            ><i class="fa-solid fa-clock-rotate-left"></i> Lịch
+                            sử mượn sách</a
+                        >
+                    </li>
+                    <li class="logout">
+                        <a href="#" id="btnSidebarLogout"
+                            ><i
+                                class="fa-solid fa-arrow-right-from-bracket"
+                            ></i>
+                            Đăng xuất</a
+                        >
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Content Card -->
+            <div class="profile-card">
+                <div class="card-header">
+                    <h2 class="card-title">Lịch sử mượn sách</h2>
+                </div>
+
+                <!-- Bảng hiển thị danh sách động -->
+                <table class="borrow-table">
+                    <thead>
+                        <tr>
+                            <th>Mã Phiếu</th>
+                            <th>Ngày Mượn</th>
+                            <th>Số Lượng</th>
+                            <th>Trạng Thái</th>
+                            <th>Chi Tiết</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBorrowBody">
+                        <!-- Code JS sẽ render các hàng vào đây -->
+                    </tbody>
+                </table>
+
+                <div class="table-footer">
+                    <div>
+                        <span>Hiển thị: </span>
+                        <select id="pageSizeSelect">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                        </select>
+                        <span>dòng / trang</span>
+                    </div>
+
+                    <ul class="pagination" id="pagingId">
+                        <!-- Phân trang động từ JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal xem chi tiết sách -->
+        <div class="modal-overlay" id="detailModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>
+                        Chi tiết phiếu mượn #<span id="modalBorrowId"></span>
+                    </h3>
+                    <button class="modal-close" onclick="closeDetailModal()">
+                        &times;
+                    </button>
+                </div>
+                <table class="borrow-table">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left">Tên Sách</th>
+                            <th>Hạn Trả</th>
+                            <th>Ngày Trả</th>
+                            <th>Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableDetailBody">
+                        <!-- JS Render chi tiết từng sách -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-shapes"></i> Thư Viện</h3>
+                    <p>
+                        Hệ thống quản lý thư viện hiện đại, cung cấp dịch vụ
+                        mượn sách trực tuyến và quản lý tài liệu hiệu quả.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Liên kết nhanh</h4>
+                    <ul class="footer-links">
+                        <li><a href="user_book.html">→ Trang chủ</a></li>
+                        <li><a href="user_borrow.html">→ Danh mục sách</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Liên hệ</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i> Hà Nội</li>
+                        <li><i class="fa-solid fa-phone"></i> 0999333283</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="./user_borrow.js"></script>
+    </body>
+</html>

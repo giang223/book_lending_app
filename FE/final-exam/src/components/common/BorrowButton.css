@@ -1,0 +1,54 @@
+/* Styling chung cho BorrowButton trên trang chi tiết */
+.btn-borrow-card.btn-borrow-main {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.25s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* 1. Trạng thái bình thường: Đặt mượn sách (Màu Xanh Dương/Chính) */
+.btn-borrow-card {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.btn-borrow-card:hover:not(:disabled) {
+    background-color: #0b5ed7;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+}
+
+/* 2. Trạng thái: Đã trong giỏ hàng (Màu Xanh Lá / Bỏ khỏi giỏ) */
+.btn-borrow-card.btn-in-cart {
+    background-color: #198754;
+    color: #ffffff;
+}
+
+.btn-borrow-card.btn-in-cart:hover:not(:disabled) {
+    background-color: #157347;
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+}
+
+/* 3. Trạng thái: Đang mượn (Màu Xám đậm / Trạng thái bị khóa) */
+.btn-borrow-card.btn-borrowed,
+.btn-borrow-card:disabled.btn-borrowed {
+    background-color: #6c757d !important;
+    color: #ffffff !important;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+/* 4. Trạng thái: Hết sách (Màu Đỏ nhạt / Khóa) */
+.btn-borrow-card.btn-out,
+.btn-borrow-card:disabled.btn-out {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    opacity: 0.7;
+    cursor: not-allowed;
+}

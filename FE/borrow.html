@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>LIBRARY ADMIN - Quản lý Mượn Trả</title>
+
+        <!-- Google Fonts: Inter -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <!-- Bootstrap 3 CSS -->
+        <link
+            rel="stylesheet"
+            href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+        />
+
+        <style>
+            :root {
+                --sidebar-width: 240px;
+                --primary-blue: #2563eb;
+                --primary-hover: #1d4ed8;
+                --bg-layout: #f1f5f9;
+                --bg-card: #ffffff;
+                --border-color: #e2e8f0;
+                --text-main: #334155;
+                --text-muted: #64748b;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                background-color: var(--bg-layout);
+                font-family:
+                    "Inter",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    sans-serif;
+                color: var(--text-main);
+                margin: 0;
+                padding: 0;
+                height: 100vh;
+                overflow: hidden;
+            }
+
+            /* --- APP LAYOUT --- */
+            .app-wrapper {
+                display: flex;
+                height: 100vh;
+                width: 100vw;
+            }
+
+            /* --- SIDEBAR --- */
+            .sidebar {
+                width: var(--sidebar-width);
+                background-color: #ffffff;
+                border-right: 1px solid var(--border-color);
+                display: flex;
+                flex-direction: column;
+                flex-shrink: 0;
+            }
+
+            .sidebar-brand {
+                padding: 20px;
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--primary-blue);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                border-bottom: 1px solid #f8fafc;
+            }
+
+            .sidebar-menu {
+                list-style: none;
+                padding: 12px;
+                margin: 0;
+            }
+
+            .sidebar-menu li {
+                margin-bottom: 4px;
+            }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 14px;
+                color: var(--text-muted);
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 500;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+            }
+
+            .sidebar-menu a:hover,
+            .sidebar-menu li.active a {
+                background-color: #eff6ff;
+                color: var(--primary-blue);
+                font-weight: 600;
+            }
+
+            /* --- MAIN CONTENT WRAPPER --- */
+            .main-container {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            /* HEADER */
+            .top-header {
+                height: 60px;
+                background-color: #ffffff;
+                border-bottom: 1px solid var(--border-color);
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                padding: 0 24px;
+                gap: 16px;
+            }
+
+            .header-user {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text-main);
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background-color: #cbd5e1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #ffffff;
+            }
+
+            /* CONTENT AREA */
+            .content-body {
+                padding: 24px;
+            }
+
+            .page-title {
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 20px;
+                color: #0f172a;
+            }
+
+            /* CARD / PANEL */
+            .admin-card {
+                background-color: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            }
+
+            .admin-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+            }
+
+            .admin-card-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #0f172a;
+            }
+
+            /* FORM CONTROLS & BUTTONS */
+            .form-control {
+                border-radius: 8px;
+                border: 1px solid var(--border-color);
+                box-shadow: none;
+                height: 38px;
+                font-size: 13px;
+            }
+
+            .form-control:focus {
+                border-color: var(--primary-blue);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            }
+
+            .btn {
+                border-radius: 8px;
+                font-weight: 500;
+                font-size: 13px;
+                padding: 8px 16px;
+                border: none;
+                transition: all 0.2s;
+            }
+
+            .btn-sm {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            .btn-xs {
+                padding: 4px 8px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+
+            .btn-primary {
+                background-color: var(--primary-blue);
+                color: #fff;
+            }
+            .btn-primary:hover {
+                background-color: var(--primary-hover) !important;
+                color: #fff;
+            }
+            .btn-default {
+                background-color: #f1f5f9;
+                color: var(--text-main);
+            }
+            .btn-default:hover {
+                background-color: #e2e8f0;
+            }
+            .btn-warning {
+                background-color: #f59e0b;
+                color: #fff;
+            }
+            .btn-warning:hover {
+                background-color: #d97706 !important;
+                color: #fff;
+            }
+            .btn-success {
+                background-color: #10b981;
+                color: #fff;
+            }
+            .btn-success:hover {
+                background-color: #059669 !important;
+                color: #fff;
+            }
+            .btn-info {
+                background-color: #06b6d4;
+                color: #fff;
+            }
+            .btn-info:hover {
+                background-color: #0891b2 !important;
+                color: #fff;
+            }
+
+            /* TABLE */
+            .table-responsive {
+                border: none;
+            }
+            .table {
+                margin-bottom: 0;
+            }
+
+            .table > thead > tr > th {
+                background-color: #f8fafc !important;
+                border-bottom: 1px solid var(--border-color);
+                color: var(--text-muted);
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                padding: 12px;
+            }
+
+            .table > tbody > tr > td {
+                border-top: 1px solid var(--border-color);
+                padding: 12px;
+                font-size: 13px;
+                vertical-align: middle;
+            }
+
+            .sortable-header {
+                cursor: pointer;
+            }
+            .sortable-header:hover {
+                color: var(--primary-blue) !important;
+            }
+
+            /* PAGINATION */
+            .pagination > li > a {
+                border-radius: 6px !important;
+                margin: 0 2px;
+                border: 1px solid var(--border-color);
+                color: var(--text-main);
+            }
+            .pagination > .active > a {
+                background-color: var(--primary-blue) !important;
+                border-color: var(--primary-blue) !important;
+                color: #ffffff !important;
+            }
+
+            /* MODAL */
+            .modal-content {
+                border-radius: 12px;
+                border: none;
+            }
+            .modal-header {
+                border-bottom: 1px solid var(--border-color);
+                padding: 16px 20px;
+            }
+            .modal-footer {
+                border-top: 1px solid var(--border-color);
+                padding: 12px 20px;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+            .spinning {
+                display: inline-block;
+                animation: spin 1.5s linear infinite;
+            }
+        </style>
+
+        <!-- Script bảo vệ: Kiểm tra đăng nhập bắt buộc qua localStorage -->
+        <script>
+            var checkLogin = JSON.parse(localStorage.getItem("loginInfor"));
+            if (!checkLogin || !checkLogin.token) {
+                window.location.href = "./login.html";
+            }
+        </script>
+    </head>
+    <body>
+        <div class="app-wrapper">
+            <!-- SIDEBAR BÊN TRÁI -->
+            <aside class="sidebar">
+                <div class="sidebar-brand">Thư Viện</div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="overview.html"
+                            ><span class="glyphicon glyphicon-stats"></span>
+                            Thống kê</a
+                        >
+                    </li>
+                    <li>
+                        <a href="book.html"
+                            ><span class="glyphicon glyphicon-book"></span> Quản
+                            lý sách</a
+                        >
+                    </li>
+                    <li class="active">
+                        <a href="borrow.html"
+                            ><span class="glyphicon glyphicon-list-alt"></span>
+                            Quản lý mượn sách</a
+                        >
+                    </li>
+                    <li>
+                        <a href="user.html"
+                            ><span class="glyphicon glyphicon-user"></span> Quản
+                            lý người dùng</a
+                        >
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- KHU VỰC NỘI DUNG CHÍNH BÊN PHẢI -->
+            <div class="main-container">
+                <!-- TOP HEADER -->
+                <header class="top-header">
+                    <div class="header-user">
+                        <div class="user-avatar">
+                            <span class="glyphicon glyphicon-user"></span>
+                        </div>
+                        <span id="welcomeUser">Admin System</span>
+                    </div>
+                    <button
+                        class="btn btn-default btn-xs"
+                        onclick="logout()"
+                        style="margin-left: 10px"
+                    >
+                        <span class="glyphicon glyphicon-log-out"></span> Đăng
+                        xuất
+                    </button>
+                </header>
+
+                <!-- CONTENT BODY -->
+                <div class="content-body">
+                    <h1 class="page-title">Quản lý Mượn Trả Sách</h1>
+
+                    <!-- TÌM KIẾM PHIẾU MƯỢN -->
+                    <div class="admin-card">
+                        <div
+                            class="admin-card-title"
+                            style="margin-bottom: 12px"
+                        >
+                            Tìm kiếm Phiếu Mượn Trả
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 form-group">
+                                <label
+                                    style="
+                                        font-size: 12px;
+                                        color: var(--text-muted);
+                                    "
+                                    >Tên đăng nhập (Username)</label
+                                >
+                                <input
+                                    type="text"
+                                    id="searchUsername"
+                                    class="form-control"
+                                    placeholder="Nhập username..."
+                                />
+                            </div>
+                            <div class="col-md-4 form-group">
+                                <label
+                                    style="
+                                        font-size: 12px;
+                                        color: var(--text-muted);
+                                    "
+                                    >Trạng thái</label
+                                >
+                                <select id="searchStatus" class="form-control">
+                                    <option value="">
+                                        -- Tất cả trạng thái đã xử lý --
+                                    </option>
+                                    <option value="BORROWED">BORROWED</option>
+                                    <option value="APPROVED">APPROVED</option>
+                                    <option value="RETURNED">RETURNED</option>
+                                    <option value="CANCELLED">CANCELLED</option>
+                                    <option value="REJECTED">REJECTED</option>
+                                </select>
+                            </div>
+                            <div
+                                class="col-md-4 form-group"
+                                style="padding-top: 24px"
+                            >
+                                <button
+                                    class="btn btn-primary"
+                                    onclick="searchBorrowRecords()"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-search"
+                                    ></span>
+                                    Tìm kiếm
+                                </button>
+                                <button
+                                    class="btn btn-default"
+                                    onclick="resetSearch()"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-refresh"
+                                    ></span>
+                                    Làm mới
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BẢNG DỮ LIỆU PHIẾU MƯỢN ĐÃ XỬ LÝ -->
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <span class="admin-card-title"
+                                >Danh sách Phiếu Mượn Đã Xử Lý</span
+                            >
+                            <div>
+                                <!-- Nút mở Giỏ hàng chờ duyệt -->
+                                <button
+                                    class="btn btn-warning btn-sm"
+                                    onclick="openPendingApprovalModal()"
+                                    style="margin-right: 8px"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-shopping-cart"
+                                    ></span>
+                                    Chờ duyệt
+                                    <span
+                                        id="pendingBadgeCount"
+                                        class="badge"
+                                        style="
+                                            background-color: #ef4444;
+                                            color: #fff;
+                                        "
+                                        >0</span
+                                    >
+                                </button>
+                                <!-- Nút Tạo phiếu mượn mới -->
+                                <button
+                                    class="btn btn-primary btn-sm"
+                                    onclick="onOpenAddModal()"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-plus"
+                                    ></span>
+                                    Tạo Phiếu Mượn
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table text-center">
+                                <thead>
+                                    <tr>
+                                        <th
+                                            class="text-center sortable-header"
+                                            onclick="toggleSortId()"
+                                            style="width: 100px"
+                                        >
+                                            ID
+                                            <span
+                                                id="sortIcon"
+                                                class="glyphicon glyphicon-sort-by-attributes-alt"
+                                            ></span>
+                                        </th>
+                                        <th class="text-center">Username</th>
+                                        <th
+                                            class="text-center"
+                                            style="width: 140px"
+                                        >
+                                            Số lượng sách
+                                        </th>
+                                        <th
+                                            class="text-center"
+                                            style="width: 180px"
+                                        >
+                                            Ngày mượn
+                                        </th>
+                                        <th
+                                            class="text-center"
+                                            style="width: 150px"
+                                        >
+                                            Trạng thái
+                                        </th>
+                                        <th
+                                            class="text-center"
+                                            style="width: 180px"
+                                        >
+                                            Hành động
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBorrowBody">
+                                    <!-- Dữ liệu render bằng JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- PHÂN TRANG -->
+                        <div
+                            class="row"
+                            style="
+                                margin-top: 16px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                            "
+                        >
+                            <div
+                                class="col-md-4"
+                                style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                "
+                            >
+                                <span
+                                    style="
+                                        font-size: 12px;
+                                        color: var(--text-muted);
+                                    "
+                                    >Hiển thị:</span
+                                >
+                                <select
+                                    id="pageSizeSelect"
+                                    class="form-control input-sm"
+                                    style="width: 70px; display: inline-block"
+                                >
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="15">15</option>
+                                    <option value="20">20</option>
+                                </select>
+                                <span
+                                    style="
+                                        font-size: 12px;
+                                        color: var(--text-muted);
+                                    "
+                                    >dòng / trang</span
+                                >
+                            </div>
+                            <div class="col-md-8 text-right">
+                                <ul
+                                    id="pagingId"
+                                    class="pagination"
+                                    style="margin: 0"
+                                >
+                                    <!-- Phân trang render bằng JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL GIỎ HÀNG CHỜ DUYỆT -->
+        <div
+            class="modal fade"
+            id="pendingApprovalModal"
+            tabindex="-1"
+            role="dialog"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button
+                            type="button"
+                            class="close"
+                            data-dismiss="modal"
+                            aria-hidden="true"
+                        >
+                            &times;
+                        </button>
+                        <h4 class="modal-title" style="font-weight: 600">
+                            <span
+                                class="glyphicon glyphicon-time"
+                                style="color: #f59e0b"
+                            ></span>
+                            Phiếu Mượn Chờ Duyệt
+                        </h4>
+                    </div>
+                    <div
+                        class="modal-body"
+                        id="pendingListContainer"
+                        style="max-height: 70vh; overflow-y: auto"
+                    >
+                        <!-- Danh sách các phiếu PENDING được render động tại đây -->
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-default"
+                            data-dismiss="modal"
+                        >
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL TẠO PHIẾU MƯỢN MỚI -->
+        <div
+            class="modal fade"
+            id="borrowCreateModal"
+            tabindex="-1"
+            role="dialog"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button
+                            type="button"
+                            class="close"
+                            data-dismiss="modal"
+                            aria-hidden="true"
+                        >
+                            &times;
+                        </button>
+                        <h4 class="modal-title" style="font-weight: 600">
+                            Tạo Phiếu Mượn Sách Mới
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div
+                            id="createErrorAlert"
+                            class="alert alert-danger"
+                            style="display: none; border-radius: 8px"
+                        ></div>
+                        <form id="createBorrowForm">
+                            <div class="form-group">
+                                <label
+                                    >Tên đăng nhập (Username)
+                                    <span style="color: red">*</span></label
+                                >
+                                <input
+                                    type="text"
+                                    id="createUsername"
+                                    class="form-control"
+                                    placeholder="Nhập username của thành viên..."
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    >Danh sách ID Sách muốn mượn
+                                    <span style="color: red">*</span></label
+                                >
+                                <table
+                                    class="table text-center"
+                                    style="margin-bottom: 8px"
+                                >
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">
+                                                Mã ID Sách
+                                            </th>
+                                            <th
+                                                class="text-center"
+                                                style="width: 60px"
+                                            >
+                                                Xóa
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="createBooksBody">
+                                        <!-- Các dòng input ID sách -->
+                                    </tbody>
+                                </table>
+                                <button
+                                    type="button"
+                                    class="btn btn-info btn-xs"
+                                    onclick="addBookRowToCreateForm()"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-plus"
+                                    ></span>
+                                    Thêm cuốn khác
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-default"
+                            data-dismiss="modal"
+                        >
+                            Đóng
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            onclick="submitCreateBorrowRecord()"
+                        >
+                            Lưu & Tạo phiếu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL CHI TIẾT SÁCH TRONG PHIẾU MƯỢN ĐÃ XỬ LÝ -->
+        <div
+            class="modal fade"
+            id="borrowDetailModal"
+            tabindex="-1"
+            role="dialog"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button
+                            type="button"
+                            class="close"
+                            data-dismiss="modal"
+                            aria-hidden="true"
+                        >
+                            &times;
+                        </button>
+                        <h4 class="modal-title" style="font-weight: 600">
+                            Chi Tiết Phiếu Mượn #<span
+                                id="modalBorrowId"
+                            ></span>
+                            — Người mượn:
+                            <span
+                                id="modalBorrowUser"
+                                style="color: var(--primary-blue)"
+                            ></span>
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div
+                            id="detailErrorAlert"
+                            class="alert alert-danger"
+                            style="display: none; border-radius: 8px"
+                        ></div>
+                        <div class="table-responsive">
+                            <table class="table text-center">
+                                <thead>
+                                    <tr>
+                                        <th class="text-left">Tên cuốn sách</th>
+                                        <th class="text-center">Ngày mượn</th>
+                                        <th class="text-center">Hạn trả</th>
+                                        <th class="text-center">
+                                            Ngày trả thực tế
+                                        </th>
+                                        <th class="text-center">
+                                            Trạng thái sách
+                                        </th>
+                                        <th class="text-center">Cập nhật</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableDetailBody">
+                                    <!-- Render chi tiết bằng JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-default"
+                            data-dismiss="modal"
+                        >
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCRIPTS -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        <script src="borrow.js"></script>
+    </body>
+</html>
